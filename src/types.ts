@@ -1,42 +1,47 @@
-// ============================================================
-//  TypeScript Interfaces — ShopExplorer / LuxeBeauty
-// ============================================================
+/** types.ts — TypeScript interfaces for the DummyJSON beauty product API. */
 
-/** Mirrors the FakeStore API product object */
 export interface Product {
   id: number;
   title: string;
+  description: string;
   price: number;
   category: string;
-  description: string;
-  image: string;
-  rating: Rating;
+  thumbnail: string;
+  images: string[];
+  brand: string;
+  rating: number;
+  stock: number;
+  discountPercentage: number;
+  tags: string[];
 }
 
-export interface Rating {
-  rate: number;
-  count: number;
+export interface ProductsResponse {
+  products: Product[];
+  total: number;
+  skip: number;
+  limit: number;
 }
 
-/** Possible sort options exposed in the UI */
-export type SortOption =
-  | 'default'
-  | 'price-asc'
-  | 'price-desc'
-  | 'name-asc'
-  | 'name-desc';
+export type SortOption = 'default' | 'newest' | 'price-asc' | 'price-desc' | 'rating' | 'name-asc';
 
-/** Central application state */
 export interface AppState {
   allProducts: Product[];
   filteredProducts: Product[];
-  favorites: Set<number>;
+  categories: string[];
+  brands: string[];
+  concerns: string[];
+  ingredients: string[];
   activeCategory: string;
+  activeBrand: string;
+  activeConcern: string;
+  activeIngredient: string;
   searchTerm: string;
   sortOption: SortOption;
+  minPrice: number;
+  maxPrice: number;
+  minRating: number;
+  wishlist: Set<number>;
+  cart: Product[];
   isLoading: boolean;
   hasError: boolean;
 }
-
-/** Shape returned by the API (array of Product) */
-export type ProductsResponse = Product[];

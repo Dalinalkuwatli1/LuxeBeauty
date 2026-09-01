@@ -1,43 +1,17 @@
-// ============================================================
-//  Storage Service — localStorage helpers
-// ============================================================
+/** storage.ts — localStorage wrappers for search term and wishlist. */
 
-const KEYS = {
-  SEARCH_TERM: 'shopexplorer_search',
-  FAVORITES: 'shopexplorer_favorites',
-  SORT: 'shopexplorer_sort',
-} as const;
+const KEYS = { SEARCH: 'luxe_search', WISHLIST: 'luxe_wishlist' } as const;
 
-// ---- Search term ----
-export function saveSearchTerm(term: string): void {
-  localStorage.setItem(KEYS.SEARCH_TERM, term);
-}
+export const saveSearchTerm = (t: string): void => { localStorage.setItem(KEYS.SEARCH, t); };
+export const loadSearchTerm = (): string => localStorage.getItem(KEYS.SEARCH) ?? '';
 
-export function loadSearchTerm(): string {
-  return localStorage.getItem(KEYS.SEARCH_TERM) ?? '';
-}
+export const saveWishlist = (ids: Set<number>): void => {
+  localStorage.setItem(KEYS.WISHLIST, JSON.stringify([...ids]));
+};
 
-// ---- Favorites ----
-export function saveFavorites(ids: Set<number>): void {
-  localStorage.setItem(KEYS.FAVORITES, JSON.stringify([...ids]));
-}
-
-export function loadFavorites(): Set<number> {
+export const loadWishlist = (): Set<number> => {
   try {
-    const raw = localStorage.getItem(KEYS.FAVORITES);
-    if (!raw) return new Set();
-    const parsed: number[] = JSON.parse(raw);
-    return new Set(parsed);
-  } catch {
-    return new Set();
-  }
-}
-
-// ---- Sort preference ----
-export function saveSortOption(sort: string): void {
-  localStorage.setItem(KEYS.SORT, sort);
-}
-
-export function loadSortOption(): string {
-  return localStorage.getItem(KEYS.SORT) ?? 'default';
-}
+    const raw = localStorage.getItem(KEYS.WISHLIST);
+    return raw ? new Set(JSON.parse(raw) as number[]) : new Set();
+  } catch { return new Set(); }
+};
